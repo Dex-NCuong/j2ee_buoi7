@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Quản Lý Học Phần | EduPortal Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body class="admin-body">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EduPortal</span>
+            <small>Admin</small>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/courses" class="sidebar-link active">
+                <i class="fas fa-book"></i> Học Phần
+            </a>
+            <a href="/home" class="sidebar-link">
+                <i class="fas fa-home"></i> Trang Chủ
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <i class="fas fa-user-shield"></i>
+                <span sec:authentication="name">Admin</span>
+            </div>
+            <form action="/logout" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="sidebar-logout">
+                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Admin Content -->
+    <div class="admin-content">
+        <div class="admin-header">
+            <div>
+                <h1 class="admin-title"><i class="fas fa-book"></i> Quản Lý Học Phần</h1>
+                <p class="admin-subtitle">Tạo, chỉnh sửa và xóa học phần</p>
+            </div>
+            <a href="/admin/courses/new" class="btn-admin-add">
+                <i class="fas fa-plus"></i> Thêm Học Phần
+            </a>
+        </div>
+
+        <!-- Flash Messages -->
+        <div th:if="${success}" class="flash-message flash-success">
+            <i class="fas fa-check-circle"></i> <span th:text="${success}"></span>
+            <button class="flash-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="admin-search">
+            <form th:action="@{/admin/courses}" method="get">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" name="keyword" class="search-input" placeholder="Tìm kiếm học phần..." th:value="${keyword}"/>
+                    <button type="submit" class="search-btn">Tìm</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="admin-stats">
+            <div class="admin-stat-card">
+                <div class="stat-icon"><i class="fas fa-book"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num" th:text="${coursePage.totalElements}">0</span>
+                    <span class="stat-label">Tổng học phần</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Table -->
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Hình ảnh</th>
+                        <th>Tên học phần</th>
+                        <th>Giảng viên</th>
+                        <th>Tín chỉ</th>
+                        <th>Danh mục</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="course, idx : ${coursePage.content}" class="table-row-animate">
+                        <td th:text="${(currentPage * 10) + idx.count}"></td>
+                        <td>
+                            <img th:src="${course.image != null && !course.image.isEmpty() ? course.image : 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100'}"
+                                 th:alt="${course.name}" class="table-course-img"
+                                 onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100'"/>
+                        </td>
+                        <td><strong th:text="${course.name}"></strong></td>
+                        <td th:text="${course.lecturer}"></td>
+                        <td><span class="badge-credits" th:text="${course.credits + ' TC'}"></span></td>
+                        <td th:text="${course.category != null ? course.category.name : '-'}"></td>
+                        <td class="action-cell">
+                            <a th:href="@{/admin/courses/edit/{id}(id=${course.id})}" class="btn-edit-sm">
+                                <i class="fas fa-edit"></i> Sửa
+                            </a>
+                            <form th:action="@{/admin/courses/delete/{id}(id=${course.id})}" method="post"
+                                  style="display:inline" onsubmit="return confirm('Xác nhận xóa học phần này?')">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                <button type="submit" class="btn-delete-sm">
+                                    <i class="fas fa-trash"></i> Xóa
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(coursePage.content)}">
+                        <td colspan="7" class="text-center" style="padding: 2rem; color: var(--text-muted);">
+                            <i class="fas fa-inbox fa-2x"></i><br/>Không có học phần nào
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" th:if="${coursePage.totalPages > 1}">
+            <a th:href="@{/admin/courses(page=${currentPage - 1}, keyword=${keyword})}"
+               th:classappend="${currentPage == 0} ? 'disabled' : ''" class="page-btn">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            <th:block th:each="i : ${#numbers.sequence(0, coursePage.totalPages - 1)}">
+                <a th:href="@{/admin/courses(page=${i}, keyword=${keyword})}"
+                   th:text="${i + 1}"
+                   th:classappend="${i == currentPage} ? 'active' : ''"
+                   class="page-btn"></a>
+            </th:block>
+            <a th:href="@{/admin/courses(page=${currentPage + 1}, keyword=${keyword})}"
+               th:classappend="${currentPage == coursePage.totalPages - 1} ? 'disabled' : ''" class="page-btn">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

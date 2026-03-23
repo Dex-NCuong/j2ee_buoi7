@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Đăng Nhập | EduPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" th:href="@{/css/auth.css}"/>
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPortal</span>
+            </div>
+            <h1>Chào mừng trở lại!</h1>
+            <p>Đăng nhập để tiếp tục hành trình học tập của bạn.</p>
+            <div class="auth-decorations">
+                <div class="deco-circle deco-1"></div>
+                <div class="deco-circle deco-2"></div>
+                <div class="deco-circle deco-3"></div>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-card">
+                <h2 class="auth-title">Đăng Nhập</h2>
+                <p class="auth-subtitle">Nhập thông tin tài khoản của bạn</p>
+
+                <!-- Success flash -->
+                <div th:if="${param.logout}" class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> Đăng xuất thành công!
+                </div>
+                <div th:if="${success}" class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> <span th:text="${success}"></span>
+                </div>
+                <!-- Error flash -->
+                <div th:if="${param.error}" class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i> Tên đăng nhập hoặc mật khẩu không đúng!
+                </div>
+
+                <form th:action="@{/login}" method="post" class="auth-form">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                    <div class="form-group">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user"></i> Tên đăng nhập
+                        </label>
+                        <input type="text" id="username" name="username" class="form-input"
+                               placeholder="Nhập tên đăng nhập" required autofocus/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock"></i> Mật khẩu
+                        </label>
+                        <div class="input-password-wrapper">
+                            <input type="password" id="password" name="password" class="form-input"
+                                   placeholder="Nhập mật khẩu" required/>
+                            <button type="button" class="toggle-password" onclick="togglePassword('password', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-auth-submit" id="login-submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> Đăng Nhập
+                    </button>
+                </form>
+
+                <div class="divider-text"><span>hoặc</span></div>
+
+                <!-- Google OAuth2 -->
+                <a href="/oauth2/authorization/google" class="btn-google">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20"/>
+                    Đăng nhập với Google
+                </a>
+
+                <p class="auth-link">
+                    Chưa có tài khoản? <a href="/register">Đăng ký ngay</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

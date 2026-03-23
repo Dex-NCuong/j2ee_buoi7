@@ -1,0 +1,389 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.example:ktgiuaki >------------------------
+[INFO] Building Course Registration App 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ ktgiuaki ---
+[INFO] Deleting E:\ktgiuaki\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ktgiuaki ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 12 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ ktgiuaki ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 24 source files with javac [debug parameters release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[36,14] cannot find symbol
+  symbol:   method setName(java.lang.String)
+  location: variable r of type com.example.ktgiuaki.entity.Role
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[42,14] cannot find symbol
+  symbol:   method setName(java.lang.String)
+  location: variable r of type com.example.ktgiuaki.entity.Role
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[48,36] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[55,13] cannot find symbol
+  symbol:   variable log
+  location: class com.example.ktgiuaki.config.DataInitializer
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[61,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+  required: no arguments
+  found:    <nulltype>,java.lang.String
+  reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[62,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+  required: no arguments
+  found:    <nulltype>,java.lang.String
+  reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[63,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+  required: no arguments
+  found:    <nulltype>,java.lang.String
+  reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[64,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+  required: no arguments
+  found:    <nulltype>,java.lang.String
+  reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[65,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+  required: no arguments
+  found:    <nulltype>,java.lang.String
+  reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[74,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[77,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[80,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[83,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[86,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[89,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[92,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[95,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[98,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[101,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[104,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[107,23] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[112,13] cannot find symbol
+  symbol:   variable log
+  location: class com.example.ktgiuaki.config.DataInitializer
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CustomUserDetailsService.java:[23,34] cannot find symbol
+  symbol:   method getRoles()
+  location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CustomUserDetailsService.java:[28,24] cannot find symbol
+  symbol:   method getUsername()
+  location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CustomUserDetailsService.java:[29,24] cannot find symbol
+  symbol:   method getPassword()
+  location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/OAuth2SuccessHandler.java:[36,28] cannot find symbol
+  symbol:   method getRoles()
+  location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/OAuth2SuccessHandler.java:[42,55] cannot find symbol
+  symbol:   method getUsername()
+  location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[27,51] cannot find symbol
+  symbol:   method getUsername()
+  location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[30,48] cannot find symbol
+  symbol:   method getEmail()
+  location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[37,34] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[38,30] cannot find symbol
+  symbol:   method getUsername()
+  location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[39,53] cannot find symbol
+  symbol:   method getPassword()
+  location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[40,27] cannot find symbol
+  symbol:   method getEmail()
+  location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[61,38] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[63,27] cannot find symbol
+  symbol:   method getName()
+  location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[64,30] cannot find symbol
+  symbol:   method getCredits()
+  location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[65,31] cannot find symbol
+  symbol:   method getLecturer()
+  location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[66,28] cannot find symbol
+  symbol:   method getImage()
+  location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[67,12] cannot find symbol
+  symbol:   method setCategoryId(course.get[...] null)
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[67,33] cannot find symbol
+  symbol:   method getCategory()
+  location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[67,64] cannot find symbol
+  symbol:   method getCategory()
+  location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[35,31] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[36,26] cannot find symbol
+  symbol:   method getName()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[37,27] cannot find symbol
+  symbol:   method getImage()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[38,29] cannot find symbol
+  symbol:   method getCredits()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[39,30] cannot find symbol
+  symbol:   method getLecturer()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[40,46] cannot find symbol
+  symbol:   method getCategoryId()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[48,27] cannot find symbol
+  symbol:   method getName()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[49,30] cannot find symbol
+  symbol:   method getCredits()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[50,31] cannot find symbol
+  symbol:   method getLecturer()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[51,47] cannot find symbol
+  symbol:   method getCategoryId()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[52,16] cannot find symbol
+  symbol:   method getImage()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[52,43] cannot find symbol
+  symbol:   method getImage()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[53,32] cannot find symbol
+  symbol:   method getImage()
+  location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/EnrollmentService.java:[36,43] cannot find symbol
+  symbol:   method builder()
+  location: class com.example.ktgiuaki.entity.Enrollment
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/EnrollmentService.java:[53,28] cannot find symbol
+  symbol:   method getCourse()
+  location: variable e of type com.example.ktgiuaki.entity.Enrollment
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/EnrollmentService.java:[54,25] incompatible types: inference variable T has incompatible bounds
+    equality constraints: java.lang.Long
+    lower bounds: java.lang.Object
+[INFO] 57 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.419 s
+[INFO] Finished at: 2026-03-23T08:20:51+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project ktgiuaki: Compilation failure: Compilation failure: 
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[36,14] cannot find symbol
+[ERROR]   symbol:   method setName(java.lang.String)
+[ERROR]   location: variable r of type com.example.ktgiuaki.entity.Role
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[42,14] cannot find symbol
+[ERROR]   symbol:   method setName(java.lang.String)
+[ERROR]   location: variable r of type com.example.ktgiuaki.entity.Role
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[48,36] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[55,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.example.ktgiuaki.config.DataInitializer
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[61,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    <nulltype>,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[62,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    <nulltype>,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[63,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    <nulltype>,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[64,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    <nulltype>,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[65,17] constructor Category in class com.example.ktgiuaki.entity.Category cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    <nulltype>,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[74,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[77,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[80,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[83,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[86,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[89,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[92,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[95,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[98,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[101,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[104,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[107,23] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/config/DataInitializer.java:[112,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.example.ktgiuaki.config.DataInitializer
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CustomUserDetailsService.java:[23,34] cannot find symbol
+[ERROR]   symbol:   method getRoles()
+[ERROR]   location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CustomUserDetailsService.java:[28,24] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CustomUserDetailsService.java:[29,24] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/OAuth2SuccessHandler.java:[36,28] cannot find symbol
+[ERROR]   symbol:   method getRoles()
+[ERROR]   location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/OAuth2SuccessHandler.java:[42,55] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable student of type com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[27,51] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[30,48] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[37,34] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[38,30] cannot find symbol
+[ERROR]   symbol:   method getUsername()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[39,53] cannot find symbol
+[ERROR]   symbol:   method getPassword()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[40,27] cannot find symbol
+[ERROR]   symbol:   method getEmail()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.RegisterDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/StudentService.java:[61,38] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Student
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[63,27] cannot find symbol
+[ERROR]   symbol:   method getName()
+[ERROR]   location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[64,30] cannot find symbol
+[ERROR]   symbol:   method getCredits()
+[ERROR]   location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[65,31] cannot find symbol
+[ERROR]   symbol:   method getLecturer()
+[ERROR]   location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[66,28] cannot find symbol
+[ERROR]   symbol:   method getImage()
+[ERROR]   location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[67,12] cannot find symbol
+[ERROR]   symbol:   method setCategoryId(course.get[...] null)
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[67,33] cannot find symbol
+[ERROR]   symbol:   method getCategory()
+[ERROR]   location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/controller/AdminController.java:[67,64] cannot find symbol
+[ERROR]   symbol:   method getCategory()
+[ERROR]   location: variable course of type com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[35,31] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Course
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[36,26] cannot find symbol
+[ERROR]   symbol:   method getName()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[37,27] cannot find symbol
+[ERROR]   symbol:   method getImage()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[38,29] cannot find symbol
+[ERROR]   symbol:   method getCredits()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[39,30] cannot find symbol
+[ERROR]   symbol:   method getLecturer()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[40,46] cannot find symbol
+[ERROR]   symbol:   method getCategoryId()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[48,27] cannot find symbol
+[ERROR]   symbol:   method getName()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[49,30] cannot find symbol
+[ERROR]   symbol:   method getCredits()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[50,31] cannot find symbol
+[ERROR]   symbol:   method getLecturer()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[51,47] cannot find symbol
+[ERROR]   symbol:   method getCategoryId()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[52,16] cannot find symbol
+[ERROR]   symbol:   method getImage()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[52,43] cannot find symbol
+[ERROR]   symbol:   method getImage()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/CourseService.java:[53,32] cannot find symbol
+[ERROR]   symbol:   method getImage()
+[ERROR]   location: variable dto of type com.example.ktgiuaki.dto.CourseDto
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/EnrollmentService.java:[36,43] cannot find symbol
+[ERROR]   symbol:   method builder()
+[ERROR]   location: class com.example.ktgiuaki.entity.Enrollment
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/EnrollmentService.java:[53,28] cannot find symbol
+[ERROR]   symbol:   method getCourse()
+[ERROR]   location: variable e of type com.example.ktgiuaki.entity.Enrollment
+[ERROR] /E:/ktgiuaki/src/main/java/com/example/ktgiuaki/service/EnrollmentService.java:[54,25] incompatible types: inference variable T has incompatible bounds
+[ERROR]     equality constraints: java.lang.Long
+[ERROR]     lower bounds: java.lang.Object
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+

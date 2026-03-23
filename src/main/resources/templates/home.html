@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Trang Chủ | EduPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/home" class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPortal</span>
+            </a>
+            <form class="search-form" th:action="@{/home}" method="get">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" name="keyword" class="search-input"
+                           placeholder="Tìm kiếm học phần..." th:value="${keyword}"/>
+                    <button type="submit" class="search-btn">Tìm</button>
+                </div>
+            </form>
+            <div class="nav-links">
+                <a href="/home" class="nav-link active"><i class="fas fa-home"></i> Trang chủ</a>
+                <a href="/my-courses" class="nav-link" sec:authorize="hasRole('STUDENT')"><i class="fas fa-book-open"></i> Học phần của tôi</a>
+                <a href="/admin/courses" class="nav-link nav-link-admin" sec:authorize="hasRole('ADMIN')"><i class="fas fa-cog"></i> Quản trị</a>
+
+                <div sec:authorize="isAuthenticated()" class="user-menu" id="user-menu-toggle">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                        <span sec:authentication="name" class="user-name-nav"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div class="dropdown-header">
+                            <i class="fas fa-user-circle fa-2x"></i>
+                            <span sec:authentication="name"></span>
+                        </div>
+                        <div class="divider"></div>
+                        <form action="/logout" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="dropdown-item logout-btn">
+                                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div sec:authorize="isAnonymous()" class="nav-auth">
+                    <a href="/login" class="btn-outline-nav">Đăng nhập</a>
+                    <a href="/register" class="btn-primary-nav">Đăng ký</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div th:if="${success}" class="flash-message flash-success" id="flash-msg">
+        <i class="fas fa-check-circle"></i>
+        <span th:text="${success}"></span>
+        <button class="flash-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+    </div>
+    <div th:if="${error}" class="flash-message flash-error" id="flash-msg-err">
+        <i class="fas fa-exclamation-circle"></i>
+        <span th:text="${error}"></span>
+        <button class="flash-close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" sec:authorize="isAnonymous()">
+        <div class="hero-content">
+            <div class="hero-badge">🎓 Nền tảng học tập #1 Việt Nam</div>
+            <h1 class="hero-title">Khám Phá<br/><span class="gradient-text">Học Phần</span> Của Bạn</h1>
+            <p class="hero-desc">Đăng ký học phần dễ dàng, quản lý lịch học thông minh, phát triển bản thân mỗi ngày.</p>
+            <div class="hero-actions">
+                <a href="/register" class="btn-hero-primary">Bắt đầu ngay <i class="fas fa-arrow-right"></i></a>
+                <a href="/login" class="btn-hero-secondary">Đăng nhập</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1"><i class="fas fa-code"></i> Lập trình Java</div>
+            <div class="floating-card card-2"><i class="fas fa-database"></i> CSDL</div>
+            <div class="floating-card card-3"><i class="fas fa-brain"></i> AI & ML</div>
+            <div class="hero-circle"></div>
+        </div>
+    </section>
+
+    <!-- Welcome Banner for logged in users -->
+    <div class="welcome-banner" sec:authorize="isAuthenticated()">
+        <div class="welcome-inner">
+            <div class="welcome-text">
+                <h2>Chào mừng trở lại, <span sec:authentication="name"></span>! 👋</h2>
+                <p>Hãy khám phá các học phần mới hôm nay</p>
+            </div>
+            <div class="welcome-stats">
+                <div class="stat-item">
+                    <span class="stat-num" th:text="${coursePage.totalElements}">0</span>
+                    <span class="stat-label">Học phần</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <span th:if="${keyword != null && !keyword.isEmpty()}">
+                            Kết quả tìm kiếm cho "<em th:text="${keyword}"></em>"
+                        </span>
+                        <span th:unless="${keyword != null && !keyword.isEmpty()}">Tất Cả Học Phần</span>
+                    </h2>
+                    <p class="section-subtitle" th:text="${coursePage.totalElements + ' học phần được tìm thấy'}"></p>
+                </div>
+                <a href="/admin/courses/new" sec:authorize="hasRole('ADMIN')" class="btn-add-course">
+                    <i class="fas fa-plus"></i> Thêm học phần
+                </a>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="course-grid" th:if="${not #lists.isEmpty(coursePage.content)}">
+                <div th:each="course : ${coursePage.content}" class="course-card" th:classappend="${enrolledIds != null && enrolledIds.contains(course.id)} ? 'enrolled' : ''">
+                    <div class="course-img-wrapper">
+                        <img th:src="${course.image != null && !course.image.isEmpty() ? course.image : 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400'}"
+                             th:alt="${course.name}"
+                             class="course-img"
+                             onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400'"/>
+                        <div class="course-overlay">
+                            <span class="course-category" th:text="${course.category != null ? course.category.name : 'Khác'}"></span>
+                        </div>
+                        <div th:if="${enrolledIds != null && enrolledIds.contains(course.id)}" class="enrolled-badge">
+                            <i class="fas fa-check"></i> Đã đăng ký
+                        </div>
+                    </div>
+                    <div class="course-body">
+                        <h3 class="course-name" th:text="${course.name}"></h3>
+                        <div class="course-meta">
+                            <span class="meta-item"><i class="fas fa-user-tie"></i> <span th:text="${course.lecturer}"></span></span>
+                            <span class="meta-item"><i class="fas fa-award"></i> <span th:text="${course.credits}"></span> tín chỉ</span>
+                        </div>
+                        <div class="course-footer">
+                            <!-- Enroll button for STUDENT -->
+                            <div sec:authorize="hasRole('STUDENT')">
+                                <form th:if="${enrolledIds == null || !enrolledIds.contains(course.id)}"
+                                      th:action="@{/enroll/{id}(id=${course.id})}" method="post">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                    <button type="submit" class="btn-enroll">
+                                        <i class="fas fa-plus-circle"></i> Đăng ký
+                                    </button>
+                                </form>
+                                <button th:if="${enrolledIds != null && enrolledIds.contains(course.id)}"
+                                        class="btn-enrolled" disabled>
+                                    <i class="fas fa-check-circle"></i> Đã đăng ký
+                                </button>
+                            </div>
+
+                            <!-- Admin actions -->
+                            <div sec:authorize="hasRole('ADMIN')" class="admin-actions">
+                                <a th:href="@{/admin/courses/edit/{id}(id=${course.id})}" class="btn-edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form th:action="@{/admin/courses/delete/{id}(id=${course.id})}" method="post"
+                                      onsubmit="return confirm('Xóa học phần này?')">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                    <button type="submit" class="btn-delete"><i class="fas fa-trash"></i></button>
+                                </form>
+                            </div>
+
+                            <!-- Login prompt for anonymous -->
+                            <div sec:authorize="isAnonymous()">
+                                <a href="/login" class="btn-login-prompt">
+                                    <i class="fas fa-sign-in-alt"></i> Đăng nhập để đăng ký
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div th:if="${#lists.isEmpty(coursePage.content)}" class="empty-state">
+                <div class="empty-icon"><i class="fas fa-search"></i></div>
+                <h3>Không tìm thấy học phần</h3>
+                <p>Thử tìm kiếm với từ khóa khác</p>
+                <a href="/home" class="btn-primary-nav">Xem tất cả học phần</a>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" th:if="${coursePage.totalPages > 1}">
+                <a th:href="@{/home(page=${currentPage - 1}, keyword=${keyword})}"
+                   th:classappend="${currentPage == 0} ? 'disabled' : ''"
+                   class="page-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+                <th:block th:each="i : ${#numbers.sequence(0, coursePage.totalPages - 1)}">
+                    <a th:href="@{/home(page=${i}, keyword=${keyword})}"
+                       th:text="${i + 1}"
+                       th:classappend="${i == currentPage} ? 'active' : ''"
+                       class="page-btn"></a>
+                </th:block>
+                <a th:href="@{/home(page=${currentPage + 1}, keyword=${keyword})}"
+                   th:classappend="${currentPage == coursePage.totalPages - 1} ? 'disabled' : ''"
+                   class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPortal</span>
+            </div>
+            <p>© 2024 EduPortal. Hệ thống đăng ký học phần trực tuyến.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
